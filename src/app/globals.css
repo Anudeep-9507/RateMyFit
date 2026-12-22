@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@theme {
+  --color-night: #17161b;
+  --color-surface: #211f27;
+  --color-raised: #2d2b35;
+  --color-line: #3d3a47;
+  --color-ink: #f6f4f8;
+  --color-soft: #b4afbf;
+  --color-alert: #ff9d9d;
+  --font-sans: var(--font-hanken), system-ui, sans-serif;
+  --font-display: var(--font-anybody), var(--font-hanken), sans-serif;
+  --radius-card: 2rem;
+  --radius-panel: 1.5rem;
+  --radius-field: 0.875rem;
+  --ease-out-strong: cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+
+@layer base {
+  html { color-scheme: dark; background: var(--color-night); -webkit-tap-highlight-color: transparent; }
+  body { color: var(--color-ink); font-family: var(--font-sans); }
+  button, a, input, textarea, select, summary { touch-action: manipulation; }
+  button:not(:disabled), summary { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; }
+  h1, h2 { font-family: var(--font-display); text-wrap: balance; }
+  h1 { font-variation-settings: "wdth" 118, "wght" 820; letter-spacing: -0.035em; line-height: 1; }
+  h2 { font-variation-settings: "wdth" 108, "wght" 720; letter-spacing: -0.02em; line-height: 1.1; }
+  p { text-wrap: pretty; }
+  dialog { color: inherit; }
+}
+
+@utility numeral {
+  font-family: var(--font-display);
+  letter-spacing: -0.05em;
+  line-height: 0.8;
+  font-kerning: none;
+}
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+/* The only non-interactive motion in the app: a loading placeholder. */
+@keyframes breathe { 50% { opacity: 0.55; } }
+.skeleton { background: var(--color-surface); animation: breathe 1.6s ease-in-out infinite; }
+
+@keyframes sheet-in { from { transform: translateY(100%); } }
+@keyframes fade-in { from { opacity: 0; } }
+dialog[open].sheet { animation: sheet-in 0.32s var(--ease-out-strong); }
+dialog.sheet::backdrop { background: rgb(12 11 15 / 0.7); animation: fade-in 0.2s; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after, ::backdrop { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}

@@ -1,0 +1,35 @@
+export type Photo = { id: string; w: number; h: number; blur: string };
+export type Card = { id: string; username: string; name: string; bio: string; photos: Photo[] };
+export type PublicScore = {
+  visibility: "private" | "collecting" | "shown";
+  score: number | null;
+  total: number | null;
+  needed: number;
+};
+export type PublicProfile = Card & { mine: boolean; your_score: number | null; rating: PublicScore };
+export type MyPhoto = Photo & { status: "pending" | "approved" | "rejected"; reason: string | null };
+export type Visibility = "public" | "link" | "hidden";
+export type Me = {
+  id: string;
+  username: string;
+  name: string;
+  bio: string;
+  visibility: Visibility;
+  show_score: boolean;
+  status: "active" | "review" | "suspended";
+  invite_code: string;
+  is_moderator: boolean;
+  photos: MyPhoto[];
+  max_photos: number;
+  total: number;
+  needed: number;
+  batch: number;
+  score: number | null;
+  dist: number[] | null;
+  shown_total: number;
+  new: number;
+  seen_by: number;
+  link_visits: number;
+  joined: number;
+};
+export type Activity = { day: string; count: number }[];

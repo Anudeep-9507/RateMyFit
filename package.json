@@ -1,0 +1,41 @@
+{
+  "name": "ratemyfit",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "backend": "node scripts/backend.mjs",
+    "backend:reset": "node scripts/backend.mjs --reset",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint src scripts",
+    "typecheck": "next typegen && tsc --noEmit",
+    "build:local": "node --env-file=.env.development node_modules/next/dist/bin/next build",
+    "test": "node --test tests/db.test.mjs && playwright test"
+  },
+  "dependencies": {
+    "@fontsource/anybody": "5.3.1",
+    "@fontsource/hanken-grotesk": "5.3.1",
+    "@supabase/ssr": "0.12.7",
+    "@supabase/supabase-js": "2.121.0",
+    "lucide-react": "1.95.0",
+    "motion": "15.0.3",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "server-only": "0.0.1",
+    "sharp": "0.35.6"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.4",
+    "@playwright/test": "1.66.1",
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.3",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5"
+  }
+}
